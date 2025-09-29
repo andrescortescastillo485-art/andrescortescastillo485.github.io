@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedidos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #007acc;
+      color: white;
+    }
+    input[type="number"] {
+      width: 60px;
+      padding: 5px;
+      text-align: center;
+    }
+    #resultados {
+      background: #fff;
+      padding: 15px;
+      border-radius: 5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin-top: 20px;
+    }
+    .item-resultado {
+      font-weight: bold;
+      margin: 5px 0;
+      color: #005f99;
+    }
+    button {
+      padding: 10px 20px;
+      background: #007acc;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #005f99;
+    }
+  </style>
+</head>
+<body>
+  <h1>Registro de Pedidos</h1>
+  <form id="pedidoForm">
+    <table>
+      <thead>
+        <tr>
+          <th>Referencia</th>
+          <th>Dany</th>
+          <th>Marleny</th>
+          <th>Beatriz</th>
+          <th>Chama</th>
+          <th>Johana</th>
+          <th>Uno A</th>
+        </tr>
+      </thead>
+      <tbody id="tablaPedidos">
+        <!-- Filas generadas con JS -->
+      </tbody>
+    </table>
+    <div style="text-align:center;">
+      <button type="button" onclick="calcularTotales()">Calcular Totales</button>
+    </div>
+  </form>
+
+  <div id="resultados"></div>
+
+  <script>
+    const referencias = [
+      "Torres Amarilla", "Torres Combinada", "Torres Blanca",
+      "Ofertas x15 Amarilla", "Ofertas x15 Blanca", "Ofertas x15 Ofarta",
+      "Ofertas x20 Combinada", "Ofertas x20 Blanca",
+      "Rellenar x5", "Rellenar x10", 
+      "Minitelita", "Minitela", "Redoda", "Chocoquesos", "Yuca", "Acuarela"
+    ];
+
+    const tabla = document.getElementById("tablaPedidos");
+    const resultadosDiv = document.getElementById("resultados");
+
+    // Generar filas automáticamente
+    referencias.forEach(ref => {
+      let fila = `<tr>
+        <td>${ref}</td>`;
+      for (let i=0; i<6; i++) {
+        fila += `<td><input type="number" min="0" value="0"></td>`;
+      }
+      fila += `</tr>`;
+      tabla.innerHTML += fila;
+    });
+
+    function calcularTotales() {
+      resultadosDiv.innerHTML = ""; // limpiar antes de mostrar
+      [...tabla.rows].forEach(fila => {
+        const nombre = fila.cells[0].textContent;
+        const inputs = fila.querySelectorAll("input");
+        let suma = 0;
+        inputs.forEach(input => {
+          suma += parseInt(input.value) || 0;
+        });
+
+        // solo mostrar si el total es mayor que 0
+        if (suma > 0) {
+          resultadosDiv.innerHTML += `<div class="item-resultado">${nombre}: ${suma}</div>`;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
